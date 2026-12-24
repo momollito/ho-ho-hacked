@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { ArrowRight, KeyRound } from '@lucide/vue'
 import gsap from 'gsap'
 import { usePanelEntrance } from '../usePanelEntrance'
+import { usePwnedCount } from '../usePwnedCount'
 
 const props = defineProps<{ secret: string }>()
 const emit = defineEmits<{ next: [] }>()
 
 const root = ref<HTMLElement>()
 const heading = ref<HTMLElement>()
+const { status, count, check } = usePwnedCount()
+const formattedCount = computed(() => new Intl.NumberFormat('fr-FR').format(count.value))
 
 function playEntrance() {
   gsap.timeline()
@@ -23,6 +26,7 @@ function playEntrance() {
 
 // Le mot de passe est déjà effacé quand on revient de la tournée.
 usePanelEntrance(root, heading, props.secret ? playEntrance : undefined)
+onMounted(() => { if (props.secret) void check(props.secret) })
 </script>
 
 <template>
@@ -34,6 +38,20 @@ usePanelEntrance(root, heading, props.secret ? playEntrance : undefined)
       <div class="password-impact"><strong>{{ secret }}</strong></div>
     </div>
     <p v-else class="intro">Le mot de passe de jeu a été effacé.</p>
+
+    <div v-if="secret" class="pwned-result" :class="`pwned-${status}`" aria-live="polite">
+      <p v-if="status === 'loading'" class="pwned-line">Recherche dans les fuites connues…</p>
+      <template v-else-if="status === 'done' && count > 0">
+        <p class="pwned-line">Déjà vu <strong>{{ formattedCount }}</strong> fois dans des fuites de mots de passe.</p>
+        <p class="pwned-sub">Un mot de passe déjà connu est le premier que le Grinch essaie.</p>
+      </template>
+      <p v-else-if="status === 'done'" class="pwned-line pwned-safe">Jamais vu dans les fuites connues. Garde-le secret !</p>
+      <p v-else-if="status === 'error'" class="pwned-sub">Vérification des fuites indisponible (hors ligne).</p>
+      <p v-if="status === 'loading' || status === 'done'" class="pwned-note">
+        Vérifié via Pwned Passwords : ton mot de passe ne part jamais, seuls 5 caractères de son empreinte sont envoyés.
+      </p>
+    </div>
+
     <p class="lesson password-lesson">Imagine que ce mot de passe ait fuité et que tu l’utilises sur plusieurs comptes. Combien de portes le Grinch pourrait-il ouvrir ?</p>
     <button type="button" class="primary password-lesson" @click="emit('next')">Voir où ça mène <ArrowRight :size="19" aria-hidden="true" /></button>
   </section>

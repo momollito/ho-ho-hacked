@@ -111,6 +111,6 @@ onBeforeUnmount(() => window.removeEventListener('pagehide', clear))
       <ReelPlayer v-show="phase === 'reel'" ref="reel" :profile="profile" @done="showReveal(true)" />
     </main>
 
-    <footer><span aria-hidden="true">✦</span>Simulation · Le mot de passe du jeu reste sur cet appareil.<span aria-hidden="true">✦</span></footer>
+    <footer><span aria-hidden="true">✦</span>Simulation · Ton mot de passe ne quitte pas l’appareil.<span aria-hidden="true">✦</span></footer>
   </div>
 </template>
