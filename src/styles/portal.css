@@ -1,0 +1,37 @@
+.portal-panel {
+  padding: clamp(24px, 6vw, 48px);
+  background: radial-gradient(ellipse at 98% 0%, #ffcdd3, transparent 48%), var(--paper);
+}
+.portal-panel h1 { font-size: clamp(2.8rem, 11vw, 4.65rem); }
+.portal-panel form { margin-top: 24px; }
+.portal-panel label { display: block; font-size: .84rem; font-weight: 780; margin: 0 0 6px; }
+.instruction { font-size: .85rem; margin: 0 0 12px; color: #62406a; }
+.field {
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffaf0;
+  border: 2px solid #69536b;
+  border-radius: 9px;
+  padding: 0 12px;
+  margin-bottom: 13px;
+  color: #455b4d;
+}
+.field > svg { flex: none; }
+.field:focus-within { outline: 2px solid #a62243; outline-offset: 1px; }
+.field input, .field select {
+  flex: 1;
+  width: 0;
+  min-height: 46px;
+  color: #162f23;
+  background: transparent;
+  border: 0;
+  /* 16px minimum, sinon iOS zoome sur le champ. */
+  font-size: 16px;
+}
+.field input { padding: 0; }
+.field select { text-overflow: ellipsis; }
+.field input:focus-visible { outline: none; }
+.field input::placeholder { color: #68746d; }
+.eye { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; margin-right: -9px; color: inherit; background: transparent; }
