@@ -4,15 +4,13 @@ import { Pause, Play } from '@lucide/vue'
 import gsap from 'gsap'
 import type { Profile } from '../data/atelier'
 import dossierArtwork from '../assets/grinch-dossier.webp'
-import santaCut from '../assets/reel-santa-cut.jpg'
 import reelVideo from '../assets/reel-portraits.mp4'
 
 const props = defineProps<{ profile?: Profile }>()
 const emit = defineEmits<{ done: [] }>()
 
-// Durées en secondes. GRINCH_CUT : moment où le Grinch remplace le Père Noël.
-const GRINCH_CUT = 19.92
-const CROSSFADE = 0.65
+// Durées en secondes. GRINCH_CUT : milieu du fondu Père Noël → Grinch, inclus dans la vidéo.
+const GRINCH_CUT = 19.7
 const VIDEO_LENGTH = 35.04
 const DOSSIER_LENGTH = 4
 const TOTAL_LENGTH = VIDEO_LENGTH + DOSSIER_LENGTH
@@ -84,6 +82,10 @@ function skipVideo() {
   showDossier()
 }
 
+// Suit la vidéo à chaque image : `timeupdate` n’arrive que toutes les 250 ms environ.
+const followVideo = () => gsap.ticker.add(syncVideo)
+const unfollowVideo = () => gsap.ticker.remove(syncVideo)
+
 function syncVideo() {
   if (!active.value || scene.value === 'dossier' || !video.value) return
   elapsed.value = video.value.currentTime
@@ -105,11 +107,12 @@ function togglePlayback() {
   else void playVideo()
 }
 
-// Précharge les images qui apparaissent en cours de Reel.
-onMounted(() => {
-  for (const src of [dossierArtwork, santaCut]) new Image().src = src
+// Précharge l’image qui apparaît à la fin de la vidéo.
+onMounted(() => { new Image().src = dossierArtwork })
+onBeforeUnmount(() => {
+  stop()
+  unfollowVideo()
 })
-onBeforeUnmount(stop)
 
 defineExpose({ start, stop })
 </script>
@@ -117,11 +120,10 @@ defineExpose({ start, stop })
 <template>
   <section class="reel" :class="{ 'reel-paused': paused }" aria-labelledby="reel-title">
     <h1 id="reel-title" ref="heading" class="visually-hidden" tabindex="-1">Le Reel des dossiers du Grinch</h1>
-    <video v-show="scene !== 'dossier'" ref="video" class="reel-video" :src="reelVideo" playsinline preload="metadata"
+    <video ref="video" class="reel-video" :src="reelVideo" playsinline preload="metadata"
       aria-label="Le Père Noël parle, puis le Grinch prend l’antenne"
-      @timeupdate="syncVideo" @ended="showDossier" @error="skipVideo" />
+      @play="followVideo" @pause="unfollowVideo" @ended="showDossier" @error="skipVideo" />
     <div v-if="scene !== 'dossier'" class="reel-video-label">{{ scene === 'santa' ? 'LE PÈRE NOËL · EN DIRECT' : 'LE GRINCH · SIGNAL INTERCEPTÉ' }}</div>
-    <img v-if="scene === 'grinch' && elapsed < GRINCH_CUT + CROSSFADE" :src="santaCut" class="reel-crossfade" alt="" aria-hidden="true" />
 
     <div v-if="scene === 'dossier'" class="shot-dossier">
       <div class="grinch-puppet" aria-hidden="true">
