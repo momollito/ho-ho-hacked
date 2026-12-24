@@ -1,0 +1,208 @@
+{
+  "profiles": [
+    {
+      "name": "Vincent",
+      "email": "icareinvestissement74@gmail.com",
+      "breaches": [
+        "mgm"
+      ]
+    },
+    {
+      "name": "Sandrine",
+      "email": "sandrine.vr@icloud.com",
+      "breaches": [
+        "canva"
+      ]
+    },
+    {
+      "name": "Louis",
+      "email": "louisrosset2007@gmail.com",
+      "breaches": []
+    },
+    {
+      "name": "Hugo",
+      "email": "bonnyhugo2@gmail.com",
+      "breaches": [
+        "deezer"
+      ]
+    },
+    {
+      "name": "Axel",
+      "email": "axel.bonny@icloud.com",
+      "breaches": []
+    },
+    {
+      "name": "Anne Laure",
+      "email": "albonny74@gmail.com",
+      "breaches": [
+        "pass",
+        "rugby",
+        "cit",
+        "houzz"
+      ]
+    },
+    {
+      "name": "Eva",
+      "email": "bonnyeva74@gmail.com",
+      "breaches": [
+        "free",
+        "citizens"
+      ]
+    },
+    {
+      "name": "Camille",
+      "email": "camille.rosset26@gmail.com",
+      "breaches": [
+        "deezer"
+      ]
+    },
+    {
+      "name": "Carine",
+      "email": "cruivet@gmail.com",
+      "breaches": [
+        "deezer"
+      ]
+    },
+    {
+      "name": "Pierral",
+      "email": "pierre-alain.rosset@orange.fr",
+      "breaches": [
+        "deezer"
+      ]
+    },
+    {
+      "name": "Lucie",
+      "email": "lucie.bernard74@gmail.com",
+      "breaches": [
+        "deezer",
+        "dub",
+        "shein"
+      ]
+    }
+  ],
+  "breaches": {
+    "mgm": {
+      "name": "MGM Resorts (mise à jour 2022)",
+      "date": "Juillet 2019",
+      "categories": [
+        "E-mails",
+        "noms",
+        "dates de naissance",
+        "téléphones",
+        "adresses postales"
+      ]
+    },
+    "canva": {
+      "name": "Canva",
+      "date": "Mai 2019",
+      "categories": [
+        "E-mails",
+        "noms",
+        "noms d’utilisateur",
+        "localisations",
+        "mots de passe"
+      ]
+    },
+    "pass": {
+      "name": "Pass’Sport",
+      "date": "Décembre 2025",
+      "categories": [
+        "E-mails",
+        "noms",
+        "genres",
+        "téléphones",
+        "adresses postales"
+      ]
+    },
+    "rugby": {
+      "name": "Fédération française de rugby",
+      "date": "Juillet 2023",
+      "categories": [
+        "E-mails",
+        "noms",
+        "dates de naissance",
+        "téléphones"
+      ]
+    },
+    "cit": {
+      "name": "Cit0day",
+      "date": "Novembre 2020",
+      "categories": [
+        "E-mails",
+        "mots de passe"
+      ]
+    },
+    "houzz": {
+      "name": "Houzz",
+      "date": "Mai 2018",
+      "categories": [
+        "E-mails",
+        "noms",
+        "noms d’utilisateur",
+        "localisations",
+        "adresses IP",
+        "profils sociaux",
+        "mots de passe"
+      ]
+    },
+    "free": {
+      "name": "Free",
+      "date": "Octobre 2024",
+      "categories": [
+        "Noms",
+        "dates de naissance",
+        "genres",
+        "téléphones",
+        "adresses postales",
+        "numéros de compte bancaire"
+      ]
+    },
+    "citizens": {
+      "name": "French Citizens",
+      "date": "Septembre 2024",
+      "categories": [
+        "E-mails",
+        "noms",
+        "téléphones",
+        "adresses postales et IP",
+        "informations sur les appareils",
+        "données partielles de carte bancaire"
+      ]
+    },
+    "deezer": {
+      "name": "Deezer",
+      "date": "Avril 2019",
+      "categories": [
+        "E-mails",
+        "noms",
+        "noms d’utilisateur",
+        "dates de naissance",
+        "genres",
+        "localisations",
+        "adresses IP",
+        "langues parlées"
+      ]
+    },
+    "dub": {
+      "name": "Dubsmash",
+      "date": "Décembre 2018",
+      "categories": [
+        "E-mails",
+        "noms",
+        "noms d’utilisateur",
+        "localisations",
+        "téléphones",
+        "langues parlées",
+        "mots de passe"
+      ]
+    },
+    "shein": {
+      "name": "SHEIN",
+      "date": "Juin 2018",
+      "categories": [
+        "E-mails",
+        "mots de passe"
+      ]
+    }
+  }
+}

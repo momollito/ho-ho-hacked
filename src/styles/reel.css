@@ -1,0 +1,183 @@
+.night .reel-poster {
+  width: min(100%, 430px, 49svh);
+  background: #210f34;
+}
+.reel {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--paper);
+  container-type: inline-size;
+}
+.shot-dossier {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 32%, #4b5521 0%, #271538 63%);
+}
+.shot-dossier::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #13091580, transparent 22%, transparent 36%, #170d27 93%);
+  pointer-events: none;
+}
+.reel-caption {
+  position: absolute;
+  z-index: 1;
+  inset: auto clamp(16px, 5vw, 25px) 7%;
+  animation: comic-arrive .36s ease-out both;
+}
+.reel-speaker {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 8px;
+  padding: 5px 8px;
+  border: 2px solid #210f34;
+  border-radius: 4px;
+  background: var(--lime);
+  color: #24122e;
+  font: 850 .67rem ui-monospace, monospace;
+  letter-spacing: .04em;
+  transform: rotate(-3deg);
+}
+.reel-line {
+  color: var(--lime);
+  font: 950 clamp(1.7rem, 8.5cqw, 3.2rem)/.97 system-ui, sans-serif;
+  letter-spacing: -.055em;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+  text-shadow: 3px 4px #251132;
+}
+.reel-subtitle { font-size: clamp(.85rem, 3.9cqw, 1.05rem); line-height: 1.38; margin: 0; }
+
+/* Commandes */
+.reel-controls { position: absolute; z-index: 3; inset: 10px 10px auto; display: flex; align-items: center; gap: 8px; }
+.progress { flex: 1; height: 4px; overflow: hidden; background: #fff3e775; border-radius: 12px; }
+.progress div { height: 100%; background: var(--lime); transform-origin: left; }
+.reel-play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--paper);
+  border-radius: 50%;
+  background: #24122edb;
+  color: var(--paper);
+}
+.reel-skip {
+  width: auto;
+  min-width: 44px;
+  padding-inline: 9px;
+  border-radius: 22px;
+  font-size: .73rem;
+  font-weight: 750;
+}
+
+/* Vidéo */
+.reel-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #210f34;
+}
+.reel-video-label {
+  position: absolute;
+  top: 68px;
+  left: 13px;
+  z-index: 1;
+  background: #24122eeb;
+  color: var(--paper);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font: 800 .66rem ui-monospace, monospace;
+}
+
+.reel-crossfade {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  animation: reel-crossfade .38s ease-out both;
+}
+@keyframes reel-crossfade { from { opacity: 1; } to { opacity: 0; } }
+.reel-paused .reel-caption, .reel-paused .reel-crossfade { animation-play-state: paused; }
+
+/* Grinch et son dossier */
+.grinch-puppet {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1138 / 1382;
+  bottom: 18%;
+  left: 0;
+  transform-origin: 55% 78%;
+  animation: puppet-pop .9s cubic-bezier(.15,.83,.3,1.14) both;
+}
+.puppet-body, .puppet-fingers { position: absolute; width: 100%; inset: 0; display: block; }
+.puppet-fingers {
+  clip-path: polygon(72% 68%, 91% 68%, 91% 81%, 83% 86%, 66% 83%, 59% 79%, 65% 75%);
+  z-index: 2;
+}
+.puppet-file {
+  position: absolute;
+  left: 34%;
+  top: 59%;
+  width: 51%;
+  height: 25%;
+  z-index: 1;
+  perspective: 390px;
+  transform-origin: 83% 86%;
+  transform: rotate(-9deg);
+  animation: hand-lift .75s .43s both cubic-bezier(.17,.8,.25,1.14);
+}
+.file-pages, .file-cover {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #2b1541;
+  border-radius: 5px;
+  box-shadow: 2px 3px #24122e;
+}
+.file-pages {
+  inset: 3px 4px 7px;
+  transform: rotate(4deg) translateY(-13%);
+  background: repeating-linear-gradient(0deg, #fff4dc 0 12px, #c0ae94 13px 14px);
+}
+.file-cover {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 3px;
+  padding: 6%;
+  overflow: hidden;
+  color: #2b1541;
+  background: #ffcf52;
+  transform-origin: center bottom;
+  animation: folder-open .72s .95s both ease-out;
+}
+.file-cover span { font: 800 clamp(.6rem, 3cqw, .78rem) ui-monospace, monospace; }
+.file-cover strong { font-size: clamp(.74rem, 4cqw, 1.12rem); overflow-wrap: anywhere; }
+@keyframes puppet-pop {
+  0% { transform: translate3d(9%, 30%, 0) rotate(12deg) scale(.91); }
+  100% { transform: translate3d(0,0,0) rotate(0) scale(1); }
+}
+@keyframes hand-lift {
+  from { transform: translateY(15%) rotate(9deg); }
+  to { transform: translateY(-5%) rotate(-9deg); }
+}
+@keyframes folder-open {
+  from { transform: rotateX(0); }
+  to { transform: rotateX(-25deg) translateY(6%); }
+}
+
+@media (max-width: 710px) {
+  .night .reel-poster { width: min(100%, 430px, 50svh); }
+}
+@media (prefers-reduced-motion: reduce) { .reel-crossfade { display: none; } }

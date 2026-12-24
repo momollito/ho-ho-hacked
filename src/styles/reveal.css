@@ -1,0 +1,110 @@
+/* Styles communs au dossier et au mot de passe */
+.reveal-panel { position: relative; z-index: 1; padding: clamp(24px, 6vw, 48px); }
+.reveal-panel .eyebrow { font-family: monospace; }
+.reveal-panel h1 {
+  font-weight: 1000;
+  line-height: .88;
+  color: var(--lime);
+  text-shadow: 3px 4px var(--night-ink);
+}
+.reveal-panel h1 span { color: #ff836e; }
+.reveal-panel p { overflow-wrap: anywhere; }
+
+.reveal-panel .reveal-title { font-size: clamp(3rem, 14vw, 5.3rem); }
+.reveal-panel h1 .comic-word { display: block; color: inherit; transform-origin: left center; }
+.comic-word i { color: #ff95b4; font-style: normal; }
+.reveal-next { margin-top: 20px; }
+
+/* Dossier */
+.dossier-folder { margin-top: 24px; }
+.dossier-flap {
+  width: fit-content;
+  max-width: 90%;
+  padding: 8px 14px;
+  overflow-wrap: anywhere;
+  border: 2px solid #150a21;
+  border-bottom: 0;
+  border-radius: 9px 16px 0 0;
+  background: #ffcf52;
+  color: #2b1541;
+  font: 850 .74rem ui-monospace, monospace;
+  text-transform: uppercase;
+  transform-origin: bottom center;
+}
+.breach-dossier {
+  padding: 14px;
+  color: #2b1541;
+  background: var(--paper);
+  border: 2px solid #150a21;
+  border-radius: 0 10px 10px;
+  box-shadow: 3px 4px #150a21;
+}
+.breach-dossier h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.breach-dossier p { margin: 6px 0; line-height: 1.45; }
+
+/* Une fuite */
+.breach-entry { padding-block: 13px; border-top: 1px solid #dec8d9; margin-top: 9px; }
+.breach-entry h4 {
+  margin: 14px 0 7px;
+  color: #692247;
+  font: 850 .75rem ui-monospace, monospace;
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.breach-brand { display: flex; align-items: center; gap: 12px; }
+.breach-brand img {
+  box-sizing: border-box;
+  flex: none;
+  padding: 5px;
+  object-fit: contain;
+  border-radius: 9px;
+  border: 1px solid #e8cdda;
+  background: #fff;
+}
+.breach-brand img.light-logo { background: #2b1541; border-color: #2b1541; }
+.breach-brand h3 { margin: 0; font-size: 1rem; line-height: 1.2; }
+.breach-brand span { font-size: .82rem; }
+.data-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.data-tag {
+  padding: 5px 8px;
+  border: 1px solid #9a4267;
+  border-radius: 6px;
+  background: #ffd3e3;
+  color: #45142c;
+  font-weight: 800;
+  font-size: .88rem;
+  overflow-wrap: anywhere;
+}
+.other-breaches { margin-top: 8px; border-top: 1px solid #dec8d9; }
+.other-breaches summary { padding: 13px 0 6px; cursor: pointer; font-weight: 850; }
+
+/* Aucune fuite */
+.empty-stamp {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 2px solid #722c57;
+  border-radius: 5px;
+  color: #722c57;
+  font-weight: 950;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+}
+.dossier-scope { font-size: .82rem; }
+.tomorrow-letter {
+  display: grid;
+  gap: 5px;
+  margin-top: 15px;
+  padding: 18px 15px 15px;
+  overflow: hidden;
+  border: 2px solid #150a21;
+  border-radius: 9px;
+  box-shadow: 3px 4px #150a21;
+  color: #2b1541;
+  background:
+    linear-gradient(153deg, transparent 48%, #ca628c6e 49% 50%, transparent 51%) top left / 50% 28px no-repeat,
+    linear-gradient(207deg, transparent 48%, #ca628c6e 49% 50%, transparent 51%) top right / 50% 28px no-repeat,
+    #ff95b4;
+}
+.tomorrow-letter span { font: 850 .72rem ui-monospace, monospace; }
+.tomorrow-letter h2 { font-size: clamp(1.6rem, 8vw, 2.8rem); margin: 0; letter-spacing: -.05em; }
+.tomorrow-letter p { margin: 0; }
