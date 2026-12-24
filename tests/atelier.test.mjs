@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { after, before, describe, test } from 'node:test'
 import { chromium, devices, webkit } from 'playwright'
@@ -7,6 +8,19 @@ import { preview } from 'vite'
 const { profiles, breaches } = JSON.parse(readFileSync(new URL('../src/data/profiles.json', import.meta.url), 'utf8'))
 const SECRET = 'Une-fausse-phrase-à-42-rennes-VERIF'
 const EMAIL = profiles[0].email
+
+// Empreinte du mot de passe de test, découpée comme le fait le k-anonymat.
+const SECRET_HASH = createHash('sha1').update(SECRET).digest('hex').toUpperCase()
+const SECRET_PREFIX = SECRET_HASH.slice(0, 5)
+const SECRET_SUFFIX = SECRET_HASH.slice(5)
+const PWNED_RANGE = /^https:\/\/api\.pwnedpasswords\.com\/range\/[0-9A-F]{5}$/
+
+// Réponse déterministe de l’API, hors ligne. count > 0 ajoute notre suffixe.
+function pwnedBody(prefix, count) {
+  const lines = [`${'0'.repeat(35)}:0`]
+  if (count > 0 && prefix === SECRET_PREFIX) lines.unshift(`${SECRET_SUFFIX}:${count}`)
+  return lines.join('\r\n')
+}
 
 let server
 let base
@@ -26,9 +40,16 @@ for (const [label, engine, device, reducedMotion] of [
     before(async () => { browser = await engine.launch() })
     after(() => browser?.close())
 
-    async function open(t) {
+    async function open(t, { pwnedCount = 0 } = {}) {
       const context = await browser.newContext({ ...devices[device], reducedMotion })
       t.after(() => context.close())
+      // Mocke Pwned Passwords : tests hors ligne et déterministes.
+      await context.route(PWNED_RANGE, route => route.fulfill({
+        status: 200,
+        contentType: 'text/plain',
+        headers: { 'Access-Control-Allow-Origin': '*' },
+        body: pwnedBody(new URL(route.request().url()).pathname.split('/').pop(), pwnedCount),
+      }))
       const page = await context.newPage()
       const requests = []
       const errors = []
@@ -158,11 +179,40 @@ for (const [label, engine, device, reducedMotion] of [
       assert.equal(await secretField.inputValue(), '')
 
       assert.equal(await page.evaluate(() => !!(localStorage.length || sessionStorage.length || document.cookie)), false)
+      // Seules deux destinations : le site, et l’API Pwned Passwords — avec le seul préfixe.
       for (const request of requests) {
+        const url = request.url()
         assert.equal(request.method(), 'GET')
-        assert.ok(request.url().startsWith(base), `requête externe : ${request.url()}`)
-        assert.equal(request.url().includes(encodeURIComponent(SECRET)), false)
+        assert.ok(url.startsWith(base) || PWNED_RANGE.test(url), `requête inattendue : ${url}`)
+        assert.equal(url.includes(encodeURIComponent(SECRET)), false)
+        assert.equal(url.toLowerCase().includes(SECRET.toLowerCase()), false)
       }
+      // La vérification des fuites a bien eu lieu, sans jamais envoyer le mot de passe en entier.
+      const lookups = requests.filter(request => PWNED_RANGE.test(request.url()))
+      assert.ok(lookups.length > 0)
+      assert.ok(lookups.every(request => request.url().endsWith(`/range/${SECRET_PREFIX}`)))
+    })
+
+    test('le compteur de fuites alerte sur un mot de passe connu', async t => {
+      const { page, errors, button, heading, skipToDossier } = await open(t, { pwnedCount: 4823 })
+      await skipToDossier()
+      await button('Retourner la dernière pièce').click()
+      await heading(/Ton mot de passe de jeu/)
+      const result = page.locator('.pwned-result')
+      await result.getByText(/Déjà vu/).waitFor()
+      // Nombre mis en forme à la française (espace insécable comme séparateur).
+      assert.match(await result.locator('.pwned-line strong').textContent(), /4\s*823/)
+      assert.equal(await result.locator('.pwned-safe').count(), 0)
+      assert.deepEqual(errors, [])
+    })
+
+    test('le compteur rassure sur un mot de passe inédit', async t => {
+      const { page, errors, button, heading, skipToDossier } = await open(t, { pwnedCount: 0 })
+      await skipToDossier()
+      await button('Retourner la dernière pièce').click()
+      await heading(/Ton mot de passe de jeu/)
+      await page.locator('.pwned-safe').getByText(/Jamais vu/).waitFor()
+      assert.deepEqual(errors, [])
     })
   })
 }

@@ -51,7 +51,9 @@ Réglage requis, une seule fois : **Settings → Pages → Source → GitHub Act
 
 ## Confidentialité
 
-Le mot de passe de jeu n’est ni envoyé ni enregistré. Il est effacé en arrivant à la tournée, en quittant ou en fermant la page.
+Le mot de passe de jeu n’est jamais envoyé ni enregistré. Il est effacé en arrivant à la tournée, en quittant ou en fermant la page.
+
+Le compteur « déjà vu N fois » interroge l’API [Pwned Passwords](https://haveibeenpwned.com/API/v3#PwnedPasswords) par **k-anonymat** : on calcule l’empreinte SHA-1 du mot de passe sur l’appareil et on n’envoie que ses **5 premiers caractères**. Le serveur renvoie tous les suffixes de cette tranche ; la comparaison finale se fait en local. Le mot de passe, et même son empreinte complète, ne quittent jamais l’appareil.
 
 ## Sources
 
